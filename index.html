@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konark Process Instruments | Industrial Automation</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Work+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --black: #000000;
+            --white: #ffffff;
+            --gray: #f2f2f2;
+            --transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid var(--black);
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Syncopate', sans-serif;
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links { display: flex; gap: 50px; list-style: none; }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--black);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            opacity: 0.5;
+            text-decoration: underline;
+        }
+
+        /* --- PAGE SYSTEM --- */
+        .page {
+            display: none; /* Hidden by default */
+            min-height: 80vh;
+            padding: 180px 50px 100px 50px;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        .page.active-view {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- LAYOUT UTILITIES --- */
+        .container { max-width: 1300px; margin: 0 auto; }
+        
+        .huge-title {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            line-height: 1;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+        }
+
+        .description {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .spacer { height: 100px; }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-block;
+            padding: 22px 50px;
+            border: 1px solid var(--black);
+            background: var(--black);
+            color: var(--white);
+            text-transform: uppercase;
+            font-weight: 700;
+            letter-spacing: 2px;
+            font-size: 0.75rem;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: var(--white);
+            color: var(--black);
+        }
+
+        /* --- PROJECTS GRID --- */
+        .project-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .project-card {
+            border-top: 1px solid var(--black);
+            padding-top: 30px;
+            transition: var(--transition);
+        }
+
+        .project-card h2 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .project-card p {
+            font-size: 1rem;
+            margin-bottom: 25px;
+            opacity: 0.7;
+        }
+
+        /* --- GLOBAL INQUIRY SECTION (At bottom of every page) --- */
+        #global-inquiry {
+            padding: 100px 50px;
+            background: var(--gray);
+            border-top: 1px solid var(--black);
+        }
+
+        .inquiry-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+        }
+
+        .contact-detail { margin-bottom: 30px; }
+        .contact-detail h4 { text-transform: uppercase; font-size: 0.8rem; margin-bottom: 5px; }
+        .contact-detail p { font-size: 1.2rem; font-weight: 600; }
+
+        form { display: flex; flex-direction: column; gap: 20px; }
+        input, select, textarea {
+            padding: 20px;
+            border: 1px solid var(--black);
+            background: transparent;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        /* --- PROJECT MODAL --- */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--white);
+            z-index: 2000;
+            display: none;
+            padding: 100px 50px;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: fixed;
+            top: 40px; right: 50px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .inquiry-grid, .project-list { grid-template-columns: 1fr; gap: 50px; }
+            nav { padding: 20px; }
+            .nav-links { display: none; }
+            .page { padding: 120px 20px 50px 20px; }
+            #global-inquiry { padding: 60px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Konark Process Instruments </div>
+        <ul class="nav-links">
+            <li><a onclick="showPage('home')" id="link-home">Home</a></li>
+            <li><a onclick="showPage('about')" id="link-about">About</a></li>
+            <li><a onclick="showPage('projects')" id="link-projects">Projects</a></li>
+            <li><a onclick="showPage('inquiry-page')" id="link-inquiry">Inquiry</a></li>
+        </ul>
+    </nav>
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active-view">
+        <div class="container">
+            <h1 class="huge-title">Automation <br> Without <br> Compromise.</h1>
+            <p class="description">Engineering high-performance control systems for the world’s most demanding industrial environments. Proven excellence for 20+ years.</p>
+            <button class="btn" onclick="showPage('projects')">Explore Our Work</button>
+        </div>
+    </section>
+
+    <!-- ABOUT PAGE -->
+    <section id="about" class="page">
+        <div class="container">
+            <h1 class="huge-title">20 Years of <br> Authority.</h1>
+            <div class="inquiry-grid">
+                <div>
+                    <p class="description">Founded by <strong>Mr. Nilesh Pande</strong>, Konark Process Instruments specializes in the design, fabrication, and commissioning of Burner Management Systems and PLC-based automation.</p>
+                </div>
+                <div>
+                    <p style="margin-bottom: 20px;">We bridge the gap between heavy industrial thermal processes and digital precision. Based in Ahmedabad, Gujarat, our footprint extends across India and into international markets including Africa.</p>
+                    <p>Our engineering philosophy is built on safety, redundancy, and efficiency, ensuring that your production lines never face unplanned downtime.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS PAGE -->
+    <section id="projects" class="page">
+        <div class="container">
+            <h1 class="huge-title">Executed <br> Projects.</h1>
+            <div class="project-list">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <h2>Bharat Forge Limited</h2>
+                    <p>BMS & Production line automation for continuous furnace heat treatment.</p>
+                    <button class="btn" style="padding: 10px 30px;" onclick="viewProject(1)">Project Details</button>
+                </div>
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <h2>Vesuvius India Limited</h2>
+                    <p>Dumac System for specialized Tundish heating system.</p>
+                    <button class="btn" style="padding: 10px 30px;" onclick="viewProject(2)">Project Details</button>
+                </div>
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <h2>Jindal Saw Limited</h2>
+                    <p>Self Recuprature Burner Management system installation.</p>
+                    <button class="btn" style="padding: 10px 30px;" onclick="viewProject(3)">Project Details</button>
+                </div>
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <h2>Indian Navy</h2>
+                    <p>INS Yamuna and INS Savitri Diesel Generator automation systems.</p>
+                    <button class="btn" style="padding: 10px 30px;" onclick="viewProject(4)">Project Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INQUIRY PAGE (Dedicated View) -->
+    <section id="inquiry-page" class="page">
+        <div class="container">
+            <h1 class="huge-title">Let's <br> Connect.</h1>
+            <p class="description">Ready to automate your process? Fill out the inquiry form below or reach out via our direct contact channels.</p>
+        </div>
+    </section>
+
+    <!-- GLOBAL INQUIRY (Always at the bottom) -->
+    <section id="global-inquiry">
+        <div class="container">
+            <div class="inquiry-grid">
+                <div>
+                    <h2 style="font-family: 'Syncopate'; margin-bottom: 40px;">Request Info</h2>
+                    <div class="contact-detail">
+                        <h4>Direct Line</h4>
+                        <p>+91 8905378147</p>
+                    </div>
+                    <div class="contact-detail">
+                        <h4>Engineering Email</h4>
+                        <p>konarkinstruments@gmail.com</p>
+                    </div>
+                    <div class="contact-detail">
+                        <h4>Headquarters</h4>
+                        <p>22, Mahavir Industrial Park, Vatva, Ahmedabad, Gujarat 382845</p>
+                    </div>
+                </div>
+                <div>
+                    <form action="https://formspree.io/f/mnjydrja" method="POST">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                        <input type="email" name="email" placeholder="Email Address" required>
+                        <select name="interest">
+                            <option value="BMS">Burner Management Systems</option>
+                            <option value="PLC">PLC / SCADA Automation</option>
+                            <option value="Navy">Naval Systems</option>
+                            <option value="Other">General Inquiry</option>
+                        </select>
+                        <textarea name="message" rows="5" placeholder="Tell us about your project..." required></textarea>
+                        <button type="submit" class="btn">Submit Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 50px; text-align: center; border-top: 1px solid #ddd; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 800;">
+        Konark Process Instruments &copy; 2025 | Ahmedabad, India
+    </footer>
+
+    <!-- MODAL FOR PROJECT DETAILS -->
+    <div id="projectModal" class="modal">
+        <div class="close-modal" onclick="closeProject()">[ Close ]</div>
+        <div class="container">
+            <p style="text-transform: uppercase; letter-spacing: 3px; font-weight: 800; margin-bottom: 20px;">Project Execution Details</p>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation System
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active-view'));
+
+            // Show current page
+            document.getElementById(pageId).classList.add('active-view');
+
+            // Update Nav Links
+            const links = document.querySelectorAll('.nav-links a');
+            links.forEach(link => link.classList.remove('active'));
+            document.getElementById('link-' + pageId.replace('-page', '')).classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Project Data
+        const projects = {
+            1: {
+                title: "Bharat Forge Limited",
+                details: "We executed a full-scale Burner Management System (BMS) integrated with production line automation for a continuous heat treatment furnace. This involved complex PLC synchronization to ensure that the thermal cycle remained consistent with the conveyor speed, optimizing both energy use and metal quality."
+            },
+            2: {
+                title: "Vesuvius India Limited",
+                details: "Engineered and commissioned the Dumac System for a Tundish heating setup. This mission-critical installation ensures that molten steel maintains precise temperature thresholds during the casting process, preventing costly manufacturing defects."
+            },
+            3: {
+                title: "Jindal Saw Limited",
+                details: "Designed and implemented a Self-Recuperative Burner Management system. This system utilizes waste heat from the furnace exhaust to pre-heat combustion air, resulting in a significant reduction in fuel consumption and CO2 emissions."
+            },
+            4: {
+                title: "Indian Navy (INS Yamuna & Savitri)",
+                scope: "Defense Sector",
+                details: "Konark provided the automation backbone for the Diesel Generator sets aboard INS Yamuna and INS Savitri. The system required military-grade hardware and software redundancy to ensure power availability in extreme maritime conditions."
+            }
+        };
+
+        function viewProject(id) {
+            const p = projects[id];
+            const modalBody = `
+                <h1 class="huge-title" style="font-size: 4rem;">${p.title}</h1>
+                <div class="inquiry-grid">
+                    <div>
+                        <p class="description" style="font-weight: 600;">Technical Execution Overview</p>
+                        <p>${p.details}</p>
+                    </div>
+                    <div style="border-left: 1px solid #000; padding-left: 40px;">
+                        <p><strong>Lead Engineer:</strong> Mr. Nilesh Pande</p>
+                        <p><strong>Timeline:</strong> Completed and Commissioned</p>
+                        <p><strong>Focus:</strong> Reliability & Precision</p>
+                    </div>
+                </div>
+            `;
+            document.getElementById('modal-body').innerHTML = modalBody;
+            document.getElementById('projectModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProject() {
+            document.getElementById('projectModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+    </script>
+
+</body>
+</html>
